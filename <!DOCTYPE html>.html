@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Healthcare Management Quiz (Q1–Q75)</title>
+<meta name="claude:search" content="A multiple-choice and true/false practice quiz on healthcare management and leadership, covering 75 questions. Questions and answer positions are shuffled on every attempt. Shows instant feedback, a final score and a review of missed questions. Similar to a flashcard exam trainer.">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--tx:#14213d;--mut:#5b6470;--pri:#0e9488;--ok:#15803d;--okb:#dcfce7;--no:#b91c1c;--nob:#fee2e2;--bd:#d5dbe1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--tx:#e5e7eb;--mut:#9ca3af;--pri:#2dd4bf;--ok:#86efac;--okb:#14532d;--no:#fca5a5;--nob:#7f1d1d;--bd:#334155}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--tx:#e5e7eb;--mut:#9ca3af;--pri:#2dd4bf;--ok:#86efac;--okb:#14532d;--no:#fca5a5;--nob:#7f1d1d;--bd:#334155}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px}
+h1{font-size:1.4rem;margin:8px 0}.mut{color:var(--mut);font-size:.9rem}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--pri);width:0}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);border-radius:10px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:600}.opt.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;margin:6px 6px 0 0}
+.btn.alt{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.badge{display:inline-block;font-size:.75rem;background:var(--pri);color:#fff;border-radius:6px;padding:1px 8px;margin-left:6px}
+.big{font-size:2.4rem;font-weight:700;color:var(--pri)}
+.wrong{border-left:4px solid var(--no);padding-left:10px;margin:12px 0}
+</style></head><body><main id="app"></main>
+<script>
+// [question, correct, ...wrong]  |  T/F: [question, true/false]
+const Q=[
+["Healthcare management mainly focuses on:","Processes, efficiency, and control","Inspiring people only","Clinical diagnosis only","Patient treatment without organization"],
+["Leadership mainly focuses on:","Vision, people, and change","Budgets and schedules only","Routine paperwork only","Equipment maintenance"],
+["Which is one of the four classic functions of management?","Planning","Inspiring","Vision building","Culture shaping"],
+["Organizing involves:","Arranging people, resources, and processes","Motivating staff only","Setting a future vision only","Evaluating patient satisfaction only"],
+["Controlling in management means:","Monitoring results against goals and taking corrective action","Giving staff complete autonomy","Avoiding performance measurement","Setting a vision without follow-up"],
+["Which management function includes communication, motivation, and conflict resolution?","Leading/directing","Planning","Organizing","Controlling"],
+["A key leadership function is:","Setting vision and direction","Processing invoices only","Scheduling every staff shift","Maintaining records only"],
+["Leadership helps connect daily work to:","A larger purpose and organizational mission","Personal interests only","Short-term paperwork","Individual competition"],
+["Which leadership function involves coaching and mentoring employees?","Developing people","Controlling","Organizing","Forecasting"],
+["A leader who shapes shared values and behaviors is building:","Culture","A budget","A staffing roster","A financial report"],
+["Healthcare managers may face challenges related to:","Complex systems and changing demands","Completely predictable workloads","No need for coordination","Absence of regulation"],
+["In an autocratic leadership style, decisions are generally made by:","The leader alone","All staff by consensus","Patients only","External suppliers"],
+["Autocratic leadership is most useful when:","Immediate action is required in an emergency","A team is conducting long-term brainstorming","Staff have unlimited time to debate","Innovation is the only priority"],
+["Bureaucratic leadership emphasizes:","Established policies, protocols, and hierarchy","Complete freedom from rules","Decisions based only on emotion","Informal discussion without standards"],
+["Bureaucratic leadership is particularly appropriate in:","Highly regulated and safety-critical settings","Unstructured social gatherings","Environments with no procedures","Situations requiring no accountability"],
+["Laissez-faire leadership provides team members with:","High autonomy and limited direct supervision","Constant top-down instructions","Strict control over every action","No responsibility for decisions"],
+["Laissez-faire leadership is most suitable for:","Highly skilled and self-motivated professionals","Inexperienced teams needing close guidance","Emergency teams without defined roles","Staff unfamiliar with their duties"],
+["Transactional leadership is based primarily on:","Clear goals, performance, and rewards or corrective action","Shared vision without performance standards","Complete independence from goals","Personal charisma alone"],
+["Transactional leadership often works well in:","Routine operations and clear productivity targets","Situations requiring cultural transformation only","Teams with no defined tasks","Work without measurable expectations"],
+["Strategic leadership focuses on:","Long-term direction and the organization's big picture","Individual tasks only","Immediate supervision exclusively","Daily paperwork alone"],
+["Democratic leadership involves:","Seeking team input before making decisions","Making all decisions alone","Following rules without discussion","Avoiding staff participation"],
+["Democratic leadership is often useful when:","Professional expertise is distributed and staff buy-in matters","A crisis requires immediate unilateral action","Team input is unnecessary","Staff are prohibited from sharing ideas"],
+["Transformational leadership aims to:","Inspire change, challenge the status quo, and help people grow","Maintain routines without change","Focus only on rewards and penalties","Avoid organizational vision"],
+["Transformational leadership is especially useful for:","Quality improvement and cultural transformation","Routine compliance tasks only","Situations requiring no innovation","Repeating existing processes without review"],
+["Healthcare organizations need both management and leadership because:","Efficient systems and an inspired culture are both essential to quality care","Leadership replaces all management functions","Management makes leadership unnecessary","Only one of them affects patient care"],
+["Management focuses mainly on processes, efficiency, and control, while leadership focuses on vision, people, and change.",true],
+["Planning includes setting goals and deciding how to achieve them.",true],
+["Organizing means arranging people, resources, and processes to support work.",true],
+["Controlling involves measuring performance and taking corrective action when needed.",true],
+["Leadership functions include motivating people and developing staff.",true],
+["Autocratic leadership usually encourages extensive staff participation in every decision.",false],
+["Bureaucratic leadership prioritizes established procedures and compliance.",true],
+["Laissez-faire leadership involves close direct supervision of every team member.",false],
+["Transactional leadership uses clear goals and performance-related rewards or corrections.",true],
+["There is one leadership style that is best for every healthcare situation.",false],
+["During a mass-casualty emergency, the department head must make rapid decisions and provide clear instructions. Which style is most appropriate initially?","Autocratic","Democratic","Laissez-faire","Transformational"],
+["A hospital laboratory must ensure staff follow strict safety procedures and regulatory protocols. Which leadership style best supports this need?","Bureaucratic","Laissez-faire","Democratic","Transformational"],
+["A team of experienced specialist clinicians is highly capable and self-motivated. The manager allows them considerable autonomy while remaining available. Which style is being used?","Laissez-faire","Autocratic","Bureaucratic","Transactional"],
+["A department manager sets clear monthly targets and recognizes staff when performance meets the agreed standards. This is an example of:","Transactional leadership","Democratic leadership","Laissez-faire leadership","Autocratic leadership"],
+["A hospital is planning to expand services over the next five years and align resources with future needs. Which leadership style is most relevant?","Strategic","Autocratic","Laissez-faire","Bureaucratic"],
+["A multidisciplinary team is redesigning a patient pathway. The manager invites nurses, physicians, and allied professionals to contribute ideas before deciding. This reflects:","Democratic leadership","Autocratic leadership","Bureaucratic leadership","Laissez-faire leadership"],
+["A hospital wants to change its culture, inspire staff around a shared quality vision, and encourage innovation. Which style is best aligned with this goal?","Transformational","Transactional","Bureaucratic","Laissez-faire"],
+["A manager keeps the department running efficiently but fails to motivate staff or encourage improvement. This illustrates:","Management without sufficient leadership","Leadership without management","Successful convergence","Transformational management"],
+["A leader presents an inspiring vision for safer care but does not assign responsibilities, monitor progress, or manage resources. This illustrates:","Leadership without sufficient management","Strong management without leadership","Bureaucratic leadership","Transactional leadership"],
+["A supervisor adapts by being directive during a crisis but participative during routine improvement planning. This demonstrates:","Flexible, context-sensitive leadership","One fixed leadership style","Avoidance of leadership","Laissez-faire management in all situations"],
+["A pure manager may maintain operations but struggle to inspire improvement or adapt to change.",true],
+["A leader with a strong vision can reliably deliver results without planning, monitoring, or organizing.",false],
+["Democratic leadership may improve ownership and trust but can take longer than unilateral decision-making.",true],
+["Overuse of bureaucratic leadership may reduce flexibility and frustrate staff seeking autonomy.",true],
+["The most effective healthcare leaders develop management skills and people-leadership skills together.",true],
+["Healthcare management primarily provides:","Governance and guidance to healthcare organizations","Clinical diagnosis and treatment only","Pharmaceutical manufacturing","Medical education only"],
+["True leaders are defined by how willingly their followers:","Accept and obey their leadership","Receive financial incentives","Work independently","Avoid organizational responsibilities"],
+["Formal power is mainly derived from:","Authority, incentives, and sanctions","Personal attraction and friendship","Professional expertise only","Informal communication"],
+["Informal power is primarily based on:","Personal attraction and professional proficiency","Written organizational policies","Financial penalties","Official job titles only"],
+["Which executive is responsible for leading the entire healthcare organization?","Chief Executive Officer","Chief Financial Officer","Chief Nursing Officer","Chief Compliance Officer"],
+["The Chief Operating Officer (COO) is mainly responsible for:","Managing day-to-day operations","Managing financial investments only","Regulating professional licensing","Conducting medical research"],
+["The Chief Financial Officer (CFO) is responsible for:","Investments, accounting, and financial risk","Nursing governance","Clinical team supervision","Employee training only"],
+["Which of the following is a management function?","All of the above","Planning","Organizing","Controlling"],
+["Which management skill involves analyzing complex problems and designing solutions?","Conceptual skill","Technical skill","Interpersonal skill","Manual skill"],
+["Interpersonal skills are mainly related to:","Effective communication and working with others","Financial analysis","Equipment maintenance","Strategic forecasting only"],
+["First-line managers are mainly responsible for:","Direct supervision of employees","Setting the organization's long-term vision","Managing national healthcare policy","Approving all organizational investments"],
+["Middle managers primarily:","Bridge first-line and senior management levels","Replace senior managers","Focus only on financial issues","Supervise patients rather than employees"],
+["A dashboard is primarily used to:","Monitor key performance indicators in real time","Recruit healthcare professionals","Develop organizational mission statements","Replace all financial reports"],
+["A scorecard is mainly used to:","Monitor performance over a period of time","Display only real-time clinical emergencies","Assign professional licenses","Manage patient appointments exclusively"],
+["The Balanced Scorecard includes how many main perspectives?","Four","Two","Three","Six"],
+["Patient satisfaction and patient retention belong to which Balanced Scorecard perspective?","Customer","Financial","Internal processes","Learning and growth"],
+["Employee satisfaction and employee retention belong to which perspective?","Learning and growth","Financial","Customer","Internal processes"],
+["Gantt charts are primarily used to:","Schedule projects and monitor their progress","Measure employee motivation","Evaluate patient satisfaction only","Determine organizational culture"],
+["In uniprofessional teamwork:","One healthcare professional collaborates directly with the patient","Several healthcare disciplines work together","Only managers participate in patient care","Patients are excluded from decisions"],
+["Multiprofessional teamwork involves:","Several disciplines collaborating with the patient or family on a specific concern","One professional working independently","Only physicians and hospital managers","Administrative employees working without clinical staff"],
+["Interprofessional teamwork emphasizes:","Integration of interdisciplinary expertise and patient participation in decisions","Independent work by each profession","Collaboration without patient involvement","Centralized decision-making by one professional"],
+["Intrinsic motivation is driven primarily by:","Personal satisfaction and internal fulfillment","Financial rewards","Promotion alone","External penalties"],
+["Succession planning aims to:","Prepare future leaders to fill management vacancies","Eliminate management positions","Reduce professional development","Replace all current managers immediately"],
+["SWOT analysis identifies:","Strengths, weaknesses, opportunities, and threats","Staffing, wages, operations, and training","Strategy, workflow, outcomes, and technology","Standards, work, objectives, and targets"],
+["Strategic planning defines where an organization wants to be in:","A long-term future, such as 5 or 10 years","The next few days only","The current shift only","The next patient appointment"]
+];
+const $=s=>document.querySelector(s),app=$("#app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let list,i,score,wrong;
+function build(src){return shuf(src).map(q=>typeof q[1]==="boolean"
+ ?{t:q[0],tf:1,c:q[1]?"True":"False",o:shuf(["True","False"])}
+ :{t:q[0],c:q[1],o:shuf(q.slice(1))})}
+function start(src){list=build(src);i=0;score=0;wrong=[];show()}
+function home(){app.innerHTML=`<div class="card"><h1>Healthcare Management &amp; Leadership Quiz</h1><p class="mut">${Q.length} أسئلة (Q1–Q75) — الترتيب وأماكن الإجابات بتتغير في كل محاولة.</p><button class="btn" id="go">ابدأ الاختبار</button></div>`;$("#go").onclick=()=>start(Q)}
+function show(){
+ if(i>=list.length)return end();
+ const q=list[i];
+ app.innerHTML=`<div class="card"><div class="mut">Question ${i+1} / ${list.length} • Score ${score}</div><div class="bar"><i style="width:${i/list.length*100}%"></i></div>
+ <h2 style="font-size:1.1rem">${q.t}${q.tf?'<span class="badge">True/False</span>':''}</h2><div id="opts"></div><div id="nx"></div></div>`;
+ q.o.forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>pick(b,q,t);$("#opts").append(b)})
+}
+function pick(b,q,t){
+ const bs=[...document.querySelectorAll(".opt")];bs.forEach(x=>{x.disabled=true;if(x.textContent===q.c)x.classList.add("ok")});
+ if(t===q.c)score++;else{b.classList.add("no");wrong.push(q)}
+ $("#nx").innerHTML=`<button class="btn" id="n">${i+1<list.length?"التالي":"النتيجة"}</button>`;$("#n").onclick=()=>{i++;show()}
+}
+function end(){
+ const p=Math.round(score/list.length*100);
+ app.innerHTML=`<div class="card"><div class="mut">النتيجة النهائية</div><div class="big">${score} / ${list.length} (${p}%)</div>
+ <button class="btn" id="a">أعد كل الأسئلة (ترتيب جديد)</button>${wrong.length?'<button class="btn alt" id="w">أعد الأسئلة الغلط بس</button>':''}</div>
+ ${wrong.length?'<div class="card"><b>الأسئلة اللي غلطت فيها</b>'+wrong.map(q=>`<div class="wrong">${q.t}<br><span style="color:var(--ok)">✔ ${q.c}</span></div>`).join("")+'</div>':''}`;
+ $("#a").onclick=()=>start(Q);
+ if(wrong.length)$("#w").onclick=()=>start(wrong.map(q=>q.tf?[q.t,q.c==="True"]:[q.t,q.c,...q.o.filter(x=>x!==q.c)]));
+}
+home();
+</script></body></html>
